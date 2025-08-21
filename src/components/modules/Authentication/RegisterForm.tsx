@@ -2,11 +2,13 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Password from "@/components/ui/password";
+import { useRegisterMutation } from "@/redux/features/auth/auth.api";
+import { toast } from "sonner";
 
 
 
@@ -21,7 +23,12 @@ const registerSchema = z.object({
 });
 
 
+
 export function RegisterForm({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+    const navigate = useNavigate();
+
+    const [register] = useRegisterMutation();
+
     const form = useForm<z.infer<typeof registerSchema>>({
         resolver: zodResolver(registerSchema),
         defaultValues: {
@@ -32,8 +39,21 @@ export function RegisterForm({ className, ...props }: React.HTMLAttributes<HTMLD
         }
     });
 
-    const onSubmit = (data: z.infer<typeof registerSchema>) => {
-        console.log(data)
+    const onSubmit = async (data: z.infer<typeof registerSchema>) => {
+        const userInfo = {
+            name: data.name,
+            email: data.email,
+            password: data.password
+        };
+
+        try {
+            const result = await register(userInfo).unwrap();
+            console.log(result);
+            toast.success("User created successfully");
+            navigate("/verify")
+        } catch (error: any) {
+            console.log(error)
+        }
     };
 
 
