@@ -1,8 +1,13 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
-
+import { createApi } from "@reduxjs/toolkit/query/react";
+import axiosBaseQuery from "./axiosBaseQuery";
 
 export const baseApi = createApi({
-    reducerPath: 'baseApi',
-    baseQuery: fetchBaseQuery({ baseUrl: 'https://flytrip-backend.vercel.app' }),
-    endpoints: () => ({})
-})
+    reducerPath: "baseApi",
+    baseQuery: axiosBaseQuery(),
+    //   baseQuery: fetchBaseQuery({
+    //     baseUrl: config.baseUrl,
+    //     credentials: "include",
+    //   }),
+    tagTypes: ["USER"],
+    endpoints: () => ({}),
+});
